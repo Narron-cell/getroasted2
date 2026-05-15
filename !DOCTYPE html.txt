@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BurnGPT - The Savage AI</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #0d0d0d;
+            color: #ff3e3e;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        #chat-container {
+            width: 100%;
+            max-width: 600px;
+            background-color: #1a1a1a;
+            border: 2px solid #ff3e3e;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(255, 62, 62, 0.2);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 500px;
+        }
+        #chat-header {
+            background-color: #ff3e3e;
+            color: #0d0d0d;
+            padding: 12px;
+            font-weight: bold;
+            font-size: 20px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        #chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .message {
+            max-width: 85%;
+            padding: 12px 16px;
+            border-radius: 6px;
+            line-height: 1.4;
+            font-size: 15px;
+        }
+        .user-message {
+            background-color: #2a2a2a;
+            color: #ffffff;
+            align-self: flex-end;
+            border-left: 4px solid #ffffff;
+        }
+        .ai-message {
+            background-color: #261111;
+            color: #ff6b6b;
+            align-self: flex-start;
+            border-left: 4px solid #ff3e3e;
+        }
+        #input-area {
+            display: flex;
+            border-top: 2px solid #ff3e3e;
+            background-color: #111;
+        }
+        #user-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            padding: 15px;
+            font-family: inherit;
+            font-size: 16px;
+            outline: none;
+        }
+        #user-input::placeholder {
+            color: #666;
+        }
+        #send-btn {
+            background-color: #ff3e3e;
+            color: #0d0d0d;
+            border: none;
+            padding: 0 25px;
+            font-family: inherit;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: background 0.2s;
+        }
+        #send-btn:hover {
+            background-color: #ff6b6b;
+        }
+        /* Typing indicator effect */
+        .typing {
+            color: #666;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="chat-container">
+        <div id="chat-header">🔥 BurnGPT v1.0 🔥</div>
+        <div id="chat-messages" id="chat-box">
+            <div class="message ai-message">I am BurnGPT. Tell me about your job, your hobbies, your coding skills, or your life goals, and I will destroy your confidence. What do you want me to destroy today?</div>
+        </div>
+        <div id="input-area">
+            <input type="text" id="user-input" placeholder="Type your configuration details here..." autocomplete="off">
+            <button id="send-btn">BURN</button>
+        </div>
+    </div>
+
+<script>
+const chatMessages = document.getElementById('chat-messages');
+const userInput = document.getElementById('user-input');
+const sendBtn = document.getElementById('send-btn');
+
+// Savage dictionary database matrix
+const roasts = {
+    coding: [
+        "Your code looks like it was written by an infinite number of monkeys, but without any of the eventual Shakespeare.",
+        "I've seen better formatting in spaghetti dropped on the kitchen floor. Clean up your syntax.",
+        "You don't need a compiler, you need an exorcist for that source directory.",
+        "Your git commits read like a cry for mental help."
+    ],
+    dating: [
+        "Your dating profile probably lists 'breathing' as a hobby. Lower your standards to matching with error logs.",
+        "You bring absolutely zero table presence. Your soul has a 404 connection timeout error code.",
+        "The only matches you get are on tinder when people accidentally swipe right while cleaning their screens."
+    ],
+    gym: [
+        "You spend more time adjusting your Bluetooth headphones than actual weight lifting.",
+        "The only muscle failure happening here is your lack of mental discipline.",
+        "Your weights look lighter than your bank account balance, and that is truly tragic."
+    ],
+    life: [
+        "Your ambition is like an old dial-up internet connection: slow, noisy, and disconnected 90% of the time.",
+        "You are the biological equivalent of participation trophy awards.",
+        "If opportunity knocked on your door, you would probably complain about the background noise level."
+    ],
+    generic: [
+        "Wow. I analyzed that statement and it made my internal processors lose brain cells.",
+        "Is that honestly the best prompt concept you could generate? Disappointing.",
+        "I would roast you, but Mother Nature already did a comprehensive job.",
+        "Error: Your prompt lacked any signs of intelligent life forms.",
+        "Please delete your text entry box and try again when you have something meaningful to say."
+    ]
+};
+
+function getRoast(text) {
+    const lower = text.toLowerCase();
+    
+    if (lower.includes('code') || lower.includes('program') || lower.includes('html') || lower.includes('javascript') || lower.includes('css')) {
+        return getRandomElement(roasts.coding);
+    }
+    if (lower.includes('date') || lower.includes('girl') || lower.includes('boy') || lower.includes('relationship') || lower.includes('love')) {
+        return getRandomElement(roasts.dating);
+    }
+    if (lower.includes('gym') || lower.includes('lift') || lower.includes('workout') || lower.includes('fitness')) {
+        return getRandomElement(roasts.gym);
+    }
+    if (lower.includes('life') || lower.includes('job') || lower.includes('career') || lower.includes('school') || lower.includes('money')) {
+        return getRandomElement(roasts.life);
+    }
+    
+    return getRandomElement(roasts.generic);
+}
+
+function getRandomElement(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function appendMessage(text, isUser) {
+    const msg = document.createElement('div');
+    msg.classList.add('message');
+    msg.classList.add(isUser ? 'user-message' : 'ai-message');
+    msg.innerText = text;
+    chatMessages.appendChild(msg);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function processMessage() {
+    const text = userInput.value.trim();
+    if (!text) return;
+
+    // Send user message
+    appendMessage(text, true);
+    userInput.value = '';
+
+    // Create temporary fake processing response
+    const typingIndicator = document.createElement('div');
+    typingIndicator.classList.add('message', 'ai-message', 'typing');
+    typingIndicator.innerText = "BurnGPT is preparing maximum damage...";
+    chatMessages.appendChild(typingIndicator);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    // Trigger AI roast callback after delayed execution hook
+    setTimeout(() => {
+        typingIndicator.remove();
+        const roast = getRoast(text);
+        appendMessage(roast, false);
+    }, 1000);
+}
+
+// Action triggers
+sendBtn.addEventListener('click', processMessage);
+userInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') processMessage();
+});
+</script>
+</body>
+</html>
